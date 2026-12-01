@@ -1,5 +1,6 @@
-import express from express;
-const app= express;
-for (let i=0; i<10; i++){
-  console.log(i);
+const express = require('express');
+function getData(req,res){
+  res.send("hello");
 }
+
+module.exports = { getData };
