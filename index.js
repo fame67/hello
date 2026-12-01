@@ -4,7 +4,7 @@ const path = require('path');
 const ejs = require('ejs');
 const app = express();
 const port = 3000;
-
+const service = require('./service');
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
    return cb(null,'./upload');
@@ -50,6 +50,11 @@ app.use((err, req, res, next) => {
     error: err.message,
   });
 });
+app.get('/data', service.getData);
+{
+  console.log("hello"
+}
+ getData();
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
